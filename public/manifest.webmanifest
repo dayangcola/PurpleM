@@ -1,0 +1,18 @@
+{
+  "name": "PURPLEM — Purple Star Astrology",
+  "short_name": "PURPLEM",
+  "description": "Minimalist monochrome Zi Wei Dou Shu daily insight and compatibility.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

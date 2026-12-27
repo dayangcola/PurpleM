@@ -64,3 +64,5 @@ node_modules/
 # iztro build files
 *.min.js.map
 iztro.bundle.js.map
+# Vite build
+dist

@@ -1,53 +1,41 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
   "functions": {
-    "api/chat-stream-enhanced.js": {
-      "maxDuration": 60
+    "api/daily.js": {
+      "maxDuration": 30
     },
-    "api/chat-auto.js": {
-      "maxDuration": 60
+    "api/bond.js": {
+      "maxDuration": 30
     },
-    "api/thinking-chain.js": {
-      "maxDuration": 60
+    "api/chart-insight.js": {
+      "maxDuration": 30
     },
-    "api/embeddings-updated.js": {
-      "maxDuration": 10
+    "api/ask.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
     {
       "source": "/api/(.*)",
       "headers": [
-        {
-          "key": "Access-Control-Allow-Credentials",
-          "value": "true"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        },
-        {
-          "key": "Access-Control-Allow-Methods",
-          "value": "GET,OPTIONS,PATCH,DELETE,POST,PUT"
-        },
-        {
-          "key": "Access-Control-Allow-Headers",
-          "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
-        }
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
       ]
     }
   ],
   "rewrites": [
     {
-      "source": "/api/check-env",
-      "destination": "/api/system?action=check-env"
-    },
-    {
-      "source": "/api/supabase-init",
-      "destination": "/api/system?action=supabase-status"
-    },
-    {
-      "source": "/api/test",
-      "destination": "/api/system?action=health"
+      "source": "/((?!api/|assets/|manifest.webmanifest|sw.js|icons/|favicon.svg).*)",
+      "destination": "/index.html"
     }
   ]
 }
